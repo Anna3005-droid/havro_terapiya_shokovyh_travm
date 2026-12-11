@@ -227,6 +227,24 @@ h2 { overflow-wrap: break-word; hyphens: manual; }
 .cta p { margin: 0; max-width: 56ch; font-weight: 500; }
 .cta .btn { background: #fff; color: var(--bg); border-color: #fff; }
 .cta .outline { position: absolute; right: -40px; bottom: -70px; font-size: clamp(110px, 18vw, 240px); -webkit-text-stroke-color: rgba(255,255,255,.25); z-index: 0; }
+/* format strip + price */
+.fmt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.fmt span { border: 1px solid rgba(0,130,254,.55); border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; }
+.fmt b { font-family: var(--display); font-size: 16px; color: var(--blue-hi); margin-right: 2px; }
+@media (max-width: 900px) { .fmt { justify-content: center; } }
+.price-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding: 40px; border-radius: 26px; background: linear-gradient(160deg, #0F3470 0%, var(--surface) 60%); border: 2px solid var(--blue); box-shadow: 0 30px 70px -30px rgba(0,130,254,.7); }
+.pc-label { margin: 0 0 6px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--blue-hi); font-weight: 700; }
+.pc-price { margin: 0; font-family: var(--display); font-size: clamp(56px, 8vw, 88px); font-weight: 700; line-height: 1; text-shadow: 0 0 30px rgba(0,130,254,.55); }
+.pc-per { margin: 8px 0 22px; color: var(--muted); font-size: 14px; }
+.pc-btns { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
+.pc-btns .btn { width: 100%; }
+.btn.link { border-color: transparent; background: transparent; color: var(--blue-hi); }
+.btn.link:hover { background: var(--blue-soft); }
+.pc-list { list-style: none; margin: 0; padding: 26px; display: grid; gap: 14px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.pc-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; font-size: 15px; line-height: 1.45; }
+.pc-list li::before { content: "✓"; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+.pc-list b { color: var(--blue-hi); }
+@media (max-width: 900px) { .price-card { grid-template-columns: 1fr; padding: 28px 18px; gap: 24px; } .pc-btns { grid-template-columns: 1fr; } .pc-list { padding: 18px 14px; } }
 footer { background: var(--bg2); border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 12px; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
@@ -331,6 +349,7 @@ nav.menu a:hover::after { transform: scaleX(1); }
       <a href="#signs">Признаки</a>
       <a href="#risks">Последствия</a>
       <a href="#steps">Этапы</a>
+      <a href="#price">Стоимость</a>
     </nav>
     <a class="btn solid sm" href="https://t.me/Tatiana_Khavro_info" target="_blank" rel="noopener">Задать вопрос</a>
   </div>
@@ -348,6 +367,7 @@ nav.menu a:hover::after { transform: scaleX(1); }
           <a class="btn solid pulse" href="#steps">Этапы работы</a>
           <a class="btn ghost" href="https://t.me/Tatiana_Khavro_info" target="_blank" rel="noopener">Задать вопрос</a>
         </div>
+        <div class="fmt"><span><b>6</b> модулей</span><span><b>6</b> месяцев</span><span>сопровождение Татьяны</span></div>
         <p class="sign">Татьяна Хавро</p>
       </div>
       <div class="hero-img">
@@ -509,6 +529,32 @@ nav.menu a:hover::after { transform: scaleX(1); }
     </div>
   </section>
 
+  <section id="price" class="modules">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow blue">Стоимость</p>
+        <h2>Полгода работы <span class="b">с вашей травмой</span></h2>
+      </div>
+      <div class="price-card">
+        <div class="pc-left">
+          <p class="pc-label">Программа «Терапия шоковых травм»</p>
+          <p class="pc-price">€3 000</p>
+          <p class="pc-per">за всю программу · в пересчёте ≈€500 в месяц</p>
+          <div class="pc-btns">
+            <a class="btn solid pulse" href="https://t.me/Tatiana_Khavro_info" target="_blank" rel="noopener">Записаться</a>
+            <a class="btn link" href="https://t.me/Tatiana_Khavro_info" target="_blank" rel="noopener">Задать вопрос</a>
+          </div>
+        </div>
+        <ul class="pc-list">
+          <li><span><b>6 модулей</b> — шаг за шагом от безопасности внутри себя к новому решению</span></li>
+          <li><span><b>6 месяцев</b> работы: время, чтобы изменения закрепились, а не откатились</span></li>
+          <li><span>Все этапы программы: контейнер, нервная система, история жизни, глубинная проработка, новое решение</span></li>
+          <li><span>Работа с Татьяной Хавро</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="cta">
     <div class="wrap">
       <div class="outline" aria-hidden="true">Опора</div>
@@ -537,7 +583,7 @@ nav.menu a:hover::after { transform: scaleX(1); }
   });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
-  var items = [].slice.call(document.querySelectorAll('.head, .what > *, .who li, .acc, .risk, .steps li, .cta .wrap > *:not(.outline)')).filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
+  var items = [].slice.call(document.querySelectorAll('.head, .what > *, .who li, .acc, .risk, .steps li, .price-card, .cta .wrap > *:not(.outline)')).filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
   items.forEach(function (el) { var i = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0; el.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's'); el.classList.add('pre'); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('shown'); e.target.classList.remove('pre'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
   items.forEach(function (el) { io.observe(el); });
