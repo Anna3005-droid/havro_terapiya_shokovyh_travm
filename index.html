@@ -245,6 +245,24 @@ h2 { overflow-wrap: break-word; hyphens: manual; }
 .pc-list li::before { content: "✓"; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
 .pc-list b { color: var(--blue-hi); }
 @media (max-width: 900px) { .price-card { grid-template-columns: 1fr; padding: 28px 18px; gap: 24px; } .pc-btns { grid-template-columns: 1fr; } .pc-list { padding: 18px 14px; } }
+/* icons + compact cards */
+.ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue-hi); }
+.ic svg { width: 24px; height: 24px; }
+.who li { gap: 12px; padding: 22px 20px; }
+.who h3 { font-size: 18px; color: var(--ink); }
+.who p { font-size: 13.5px; }
+.risk { display: grid; gap: 10px; align-content: start; }
+.risk .ic { background: rgba(229, 72, 77, .14); color: #FF8A78; }
+.risk h3 { margin: 0; }
+.risk p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.events { margin-top: 0; }
+#what .head { margin-bottom: 24px; }
+@media (max-width: 600px) {
+  .who li, .risk { grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 16px; align-items: center; }
+  .who li .ic, .risk .ic { grid-row: span 2; }
+  .who h3, .risk h3 { font-size: 16px; }
+  .who p, .risk p { font-size: 13px; }
+}
 footer { background: var(--bg2); border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 12px; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
@@ -381,14 +399,9 @@ nav.menu a:hover::after { transform: scaleX(1); }
       <div class="head">
         <p class="eyebrow blue">Что такое шоковая травма</p>
         <h2>Когда событие <span class="b">ломает чувство безопасности</span></h2>
+        <p class="lead">Это стресс после события, которое угрожало жизни, здоровью или безопасности. Он влияет и на психику, и на тело.</p>
       </div>
-      <div class="what">
-        <div>
-          <p>Шоковые травмы — это эмоциональный или психический стресс, вызванный событиями или ситуациями, которые угрожают жизни, физическому или психическому благополучию человека.</p>
-          <p>Такие события нарушают обычный порядок жизни и чувство безопасности. Шоковые травмы влияют и на физическое, и на психическое состояние, вызывая разные эмоциональные и поведенческие реакции.</p>
-          <div class="events"><span>Аварии</span><span>Катастрофы</span><span>Насилие</span><span>Утрата близкого</span><span>Война</span><span>Теракты</span></div>
-        </div>
-      </div>
+      <div class="events"><span>Аварии</span><span>Катастрофы</span><span>Насилие</span><span>Утрата близкого</span><span>Война</span><span>Теракты</span></div>
     </div>
   </section>
 
@@ -396,14 +409,14 @@ nav.menu a:hover::after { transform: scaleX(1); }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow blue">Кому подходит</p>
-        <h2>У кого <span class="b">обычно возникают</span> шоковые травмы</h2>
+        <h2>Для тех, кто <span class="b">узнаёт себя</span></h2>
       </div>
       <ul class="who">
-        <li><h3>Люди, пережившие тяжёлые события</h3><p>Стали свидетелями или жертвами серьёзных травматических событий: аварий, насилия, катастроф. Чувствуют большую потребность обработать свои эмоции и опыт.</p></li>
-        <li><h3>Люди с симптомами ПТСР</h3><p>Повторяющиеся ощущения и воспоминания, изменённые состояния сознания и другие симптомы посттравматического стрессового расстройства. Обработка травм под руководством опытного психотерапевта приносит пользу.</p></li>
-        <li><h3>Люди, которые живут в стрессе и тревоге</h3><p>Даже если травматическое событие не вызвало ПТСР, человек всё равно может чувствовать стресс, тревогу и другие эмоциональные трудности.</p></li>
-        <li><h3>Ветераны войны</h3><p>Люди, служившие в военных конфликтах, могут нести множество травматических опытов, которые нужно обработать, чтобы восстановить психическое здоровье.</p></li>
-        <li><h3>Люди с детской травмой</h3><p>Те, кто пережил травматические события в детстве, могут чувствовать их влияние во взрослой жизни.</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span><h3>Пережили тяжёлое событие</h3><p>Авария, насилие, катастрофа</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h2l1.5-3 3 6L16 12h1"/></svg></span><h3>Есть симптомы ПТСР</h3><p>Флэшбеки, тяжёлые сны, избегание</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 4 12 2-6h7"/></svg></span><h3>Живут в постоянном стрессе</h3><p>Тревога не отпускает</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Ветераны войны</h3><p>Опыт боевых действий</p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M8 21v-6l-2-3 3-2h6l3 2-2 3v6"/></svg></span><h3>Пережили детскую травму</h3><p>Прошлое влияет на взрослую жизнь</p></li>
       </ul>
     </div>
   </section>
@@ -499,15 +512,15 @@ nav.menu a:hover::after { transform: scaleX(1); }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow blue">Почему важно не откладывать</p>
-        <h2>Чем опасно <span class="b">игнорировать</span> шоковую травму</h2>
+        <h2>Чем опасно <span class="b">игнорировать</span> травму</h2>
       </div>
       <div class="risks">
-        <div class="risk"><h3>Психика</h3><ul><li>Хроническая тревога, депрессия и эмоциональный дистресс</li><li>Снижение общего чувства благополучия и удовлетворённости жизнью</li></ul></div>
-        <div class="risk"><h3>Тело</h3><ul><li>Повышенный риск физических проблем: боли в мышцах, хроническая усталость, заболевания сердца</li><li>Психосоматика: бессонница, головные боли и другие физические проявления стресса</li></ul></div>
-        <div class="risk"><h3>Отношения</h3><ul><li>Сложности в том, чтобы строить и сохранять близкие отношения</li><li>Социальная изоляция и трудности в общении</li><li>Конфликты и проблемы в личных отношениях</li><li>Трудности в сексуальной жизни, доверии и близости</li></ul></div>
-        <div class="risk"><h3>Работа</h3><ul><li>Снижение продуктивности и способности принимать решения</li><li>Трудности в командной работе и адаптации в рабочей среде</li></ul></div>
-        <div class="risk"><h3>Саморазрушение</h3><ul><li>Риск саморазрушающего поведения: злоупотребление веществами, самоповреждение</li><li>Повышенный риск зависимостей и вредных привычек</li></ul></div>
-        <div class="risk"><h3>Качество жизни</h3><ul><li>Снижение качества жизни и жизненной энергии</li></ul></div>
+        <div class="risk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></svg></span><h3>Психика</h3><p>Хроническая тревога и депрессия</p></div>
+        <div class="risk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 6.6a5 5 0 0 0-8.8-2.4 5 5 0 0 0-8.8 2.4C2.5 11.4 12 20 12 20s9.5-8.6 8.8-13.4z"/><path d="M7 11h2l1.5-2 2 4 1.5-2H17"/></svg></span><h3>Тело</h3><p>Бессонница, боли, проблемы с сердцем</p></div>
+        <div class="risk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6"/><path d="M22 20c0-3.3-2.7-6-6-6"/><path d="M10 20h4"/></svg></span><h3>Отношения</h3><p>Трудно доверять и быть близко</p></div>
+        <div class="risk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><h3>Работа</h3><p>Падают продуктивность и решения</p></div>
+        <div class="risk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h3>Зависимости</h3><p>Риск саморазрушения и вредных привычек</p></div>
+        <div class="risk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4"/></svg></span><h3>Качество жизни</h3><p>Меньше энергии и радости</p></div>
       </div>
     </div>
   </section>
@@ -558,10 +571,9 @@ nav.menu a:hover::after { transform: scaleX(1); }
   <section class="cta">
     <div class="wrap">
       <div class="outline" aria-hidden="true">Опора</div>
-      <p class="eyebrow">Остались вопросы</p>
-      <h2>Напишите Татьяне</h2>
-      <p>Если что-то непонятно о программе или о том, как будет проходить работа, задайте вопрос в Telegram.</p>
-      <a class="btn" href="https://t.me/tetiana_khavro27" target="_blank" rel="noopener">Задать вопрос в Telegram</a>
+      <h2>Напишите нам</h2>
+      <p>Задайте вопрос в Telegram.</p>
+      <a class="btn" href="https://t.me/tetiana_khavro27" target="_blank" rel="noopener">Написать в Telegram</a>
     </div>
   </section>
 </main>
@@ -583,7 +595,7 @@ nav.menu a:hover::after { transform: scaleX(1); }
   });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
-  var items = [].slice.call(document.querySelectorAll('.head, .what > *, .who li, .acc, .risk, .steps li, .price-card, .cta .wrap > *:not(.outline)')).filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
+  var items = [].slice.call(document.querySelectorAll('.head, .events, .who li, .acc, .risk, .steps li, .price-card, .cta .wrap > *:not(.outline)')).filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight; });
   items.forEach(function (el) { var i = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0; el.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's'); el.classList.add('pre'); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('shown'); e.target.classList.remove('pre'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
   items.forEach(function (el) { io.observe(el); });
